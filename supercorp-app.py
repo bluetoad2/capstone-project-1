@@ -552,12 +552,7 @@ def visualisasi_data2(conn):
             plt.xlabel(col)
             plt.ylabel("Frekuensi")
             plt.tight_layout()
-
-            try:
-                plt.show()
-            except Exception:
-                print("[INFO] Tidak dapat menampilkan plot. File PNG sudah disimpan.")
-            plt.close()
+            plt.show()
 
         elif choice == "0":
             break
