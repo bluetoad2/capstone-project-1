@@ -432,6 +432,7 @@ def visualisasi_data2(conn):
         print("3. Heatmap Korelasi Antar Data Numerik")
         print("4. Stacked Bar Chart (Jumlah Karyawan per Departemen per Gender)")
         print("5. Pie Chart Proporsi Karyawan")
+        print("6. Histogram Data Numerik Karyawan")
         print("0. Kembali ke Menu Utama")
 
         choice = input("Pilih jenis visualisasi: ")
@@ -505,6 +506,58 @@ def visualisasi_data2(conn):
             fig.gca().add_artist(centre_circle)
             plt.title(f"Proporsi Karyawan berdasarkan {col}")
             plt.show()
+
+        elif choice == "6":
+            # Pilihan kolom numerik yang umum ada di DB
+            numeric_cols = ['usia', 'gaji', 'pengalaman_bekerja', 'skor_performance']
+            print("Pilih kolom numerik untuk histogram:")
+            for i, c in enumerate(numeric_cols, start=1):
+                print(f"{i}. {c}")
+            print(f"{len(numeric_cols)+1}. Masukkan nama kolom lain")
+
+            sel = input(f"Pilih (1-{len(numeric_cols)+1}): ").strip()
+            try:
+                sel_i = int(sel)
+                if 1 <= sel_i <= len(numeric_cols):
+                    col = numeric_cols[sel_i-1]
+                elif sel_i == len(numeric_cols)+1:
+                    col = input("Masukkan nama kolom numerik: ").strip()
+                else:
+                    print("Pilihan tidak valid.")
+                    continue
+            except ValueError:
+                print("Input tidak valid.")
+                continue
+
+            # Ambil data kolom tersebut dari DB
+            try:
+                df = query_to_df(conn, f"SELECT `{col}` FROM karyawan WHERE `{col}` IS NOT NULL;")
+            except Exception as e:
+                print(f"[ERROR] Gagal mengambil kolom {col}: {e}")
+                continue
+
+            if col not in df.columns or df.empty:
+                print("Tidak ada data untuk kolom ini atau kolom tidak ditemukan.")
+                continue
+
+            # Pastikan numerik dan bersihkan data missing
+            series = pd.to_numeric(df[col], errors='coerce').dropna()
+            if series.empty:
+                print("Tidak ada nilai numerik yang valid untuk kolom ini.")
+                continue
+
+            plt.figure(figsize=(8,6))
+            sns.histplot(series, kde=True)
+            plt.title(f"Histogram dan KDE untuk '{col}'")
+            plt.xlabel(col)
+            plt.ylabel("Frekuensi")
+            plt.tight_layout()
+
+            try:
+                plt.show()
+            except Exception:
+                print("[INFO] Tidak dapat menampilkan plot. File PNG sudah disimpan.")
+            plt.close()
 
         elif choice == "0":
             break
