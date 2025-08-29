@@ -18,7 +18,7 @@ Repository ini berisi dua file:
 3. **Tampilkan Visualisasi Data** — menampilkan visualisasi data bar chart untuk kolom kategorikal.
 4. **Tambah Data Karyawan Baru** — menambah data karyawan lewat terminal.
 
-## 🚀 Fitur-Fitur Tambahan (TOTAL 15 FITUR BARU (9 Fitur + 6 Pilihan Visualisasi Data Baru)
+## 🚀 Fitur-Fitur Tambahan (TOTAL 15 FITUR BARU (9 Fitur + 6 Pilihan Visualisasi Data Baru))
 - **Edit Data Karyawan** — mengedit dan update data karyawan tertentu.
 - **Delete Data Karyawan** — menghapus data karyawan tertentu.
 - **Filter Data Berdasarkan Kategori** — me-filter data berdasarkan kolom kategorikal.
