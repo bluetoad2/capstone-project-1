@@ -18,7 +18,7 @@ Repository ini berisi dua file:
 3. **Tampilkan Visualisasi Data** — menampilkan visualisasi data bar chart untuk kolom kategorikal.
 4. **Tambah Data Karyawan Baru** — menambah data karyawan lewat terminal.
 
-## 🚀 Fitur-Fitur Tambahan (TOTAL 14 FITUR BARU (9 Fitur + 5 Pilihan Visualisasi Data Baru)
+## 🚀 Fitur-Fitur Tambahan (TOTAL 15 FITUR BARU (9 Fitur + 6 Pilihan Visualisasi Data Baru)
 - **Edit Data Karyawan** — mengedit dan update data karyawan tertentu.
 - **Delete Data Karyawan** — menghapus data karyawan tertentu.
 - **Filter Data Berdasarkan Kategori** — me-filter data berdasarkan kolom kategorikal.
@@ -26,5 +26,5 @@ Repository ini berisi dua file:
 - **Export Data ke CSV / Excel** — mengekspor data ke file CSV/Excel sesuai pilihan user.
 - **Simulasi Kenaikan Gaji Karyawan** — mensimulasikan kenaikan gaji karyawan tertentu berdasarkan tahun.
 - **Top Ranking Data Karyawan** — men-ranking top 10 karyawan berdasarkan kolom kategori tertentu (misal: top 10 skor performance terbaik).
-- **Tampilkan Visualisasi Data (PLUS++)** — menu visualisasi data baru, disertai dengan 5 pilihan dengan jenis berbeda (Boxplot, Line chart, Heatmap, Stacked bar chart, dan Pie chart).
+- **Tampilkan Visualisasi Data (PLUS++)** — menu visualisasi data baru, disertai dengan 6 pilihan dengan jenis berbeda (Boxplot, Line chart, Heatmap, Stacked bar chart, Histogram, dan Pie chart).
 - **Generate Laporan Dashboard Karyawan** — men-generate ringkasan data karyawan jika ingin laporan summary yang menyeluruh secara cepat.
